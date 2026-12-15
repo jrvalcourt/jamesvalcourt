@@ -4,6 +4,7 @@ no git or network side effects. Safe to re-run any time."""
 
 import argparse
 import datetime
+import hashlib
 import re
 import shutil
 from pathlib import Path
@@ -57,8 +58,16 @@ def parse_front_matter(path: Path) -> tuple[dict, str]:
 # Templating
 # ---------------------------------------------------------------------------
 
+STYLESHEET = "/assets/css/style.css"
+
+
 def load_partials() -> tuple[str, str, str]:
     head = (PARTIALS_DIR / "head.html").read_text(encoding="utf-8")
+    # Version the stylesheet URL by its content, so a browser holding an old
+    # cached copy fetches the new one instead of pairing new HTML with old CSS.
+    css = (STATIC_DIR / STYLESHEET.lstrip("/")).read_bytes()
+    version = hashlib.sha256(css).hexdigest()[:10]
+    head = head.replace(f'href="{STYLESHEET}"', f'href="{STYLESHEET}?v={version}"')
     header = (PARTIALS_DIR / "header.html").read_text(encoding="utf-8")
     footer = (PARTIALS_DIR / "footer.html").read_text(encoding="utf-8")
     return head, header, footer
