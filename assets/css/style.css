@@ -12,9 +12,10 @@
     --text-secondary: #5a5d61;
     --text-muted: #888b90;
     
-    --accent: #2b5c43; /* Forest/Sage Green */
-    --accent-hover: #1f4430;
-    --accent-light: rgba(43, 92, 67, 0.1);
+    --accent: #1f4e79; /* Navy (matches the CV PDF) */
+    --accent-hover: #16385a;
+    --accent-light: rgba(31, 78, 121, 0.1);
+    --accent-contrast: #fff; /* text on an accent background */
     
     --shadow-sm: 0 2px 8px rgba(44, 46, 48, 0.05);
     --shadow-md: 0 8px 24px rgba(44, 46, 48, 0.08);
@@ -44,9 +45,10 @@
         --text-secondary: #a1a5ab;
         --text-muted: #6e7278;
 
-        --accent: #4f9d72; /* Muted Sage */
-        --accent-hover: #6cb389;
-        --accent-light: rgba(79, 157, 114, 0.15);
+        --accent: #6fa0d2; /* Lighter navy, readable on the dark background */
+        --accent-hover: #8db6df;
+        --accent-light: rgba(111, 160, 210, 0.15);
+        --accent-contrast: #0f1112;
 
         --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
         --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -316,7 +318,7 @@ table th {
 .btn, button.button, button[type="button"] {
     display: inline-block;
     background-color: var(--accent);
-    color: #fff !important;
+    color: var(--accent-contrast) !important;
     font-family: var(--font-sans);
     font-weight: 600;
     padding: 0.75rem 1.5rem;
@@ -962,8 +964,8 @@ table th {
         --text-secondary: #1c1c1c;
         --text-muted: #555;
 
-        --accent: #1f4430;
-        --accent-hover: #1f4430;
+        --accent: #16385a;
+        --accent-hover: #16385a;
         --accent-light: transparent;
 
         --shadow-sm: none;
