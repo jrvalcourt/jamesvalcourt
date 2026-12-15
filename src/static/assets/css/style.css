@@ -999,6 +999,23 @@ table th {
         padding-bottom: 0 !important;
     }
 
+    /* Browsers draw their date/title/URL header and footer inside the page
+       margin. Where padding can repeat on every printed page
+       (box-decoration-break: clone -- Chrome/Edge 130+, Firefox), zero the page
+       margin so Chrome and Edge have nowhere to draw them, and supply the
+       margin as padding instead. Safari lacks unprefixed support and keeps the
+       ordinary @page margin above. */
+    @supports (box-decoration-break: clone) {
+        @page {
+            margin: 0;
+        }
+
+        .site-main {
+            padding: 0.55in 0.65in !important;
+            box-decoration-break: clone;
+        }
+    }
+
     .container,
     .container-wide {
         max-width: none;
@@ -1072,6 +1089,13 @@ table th {
 
     .cv-bullets li {
         margin-bottom: 0.25rem;
+    }
+
+    /* The bullet dots are background color, which browsers skip by default
+       when printing ("Background graphics" off). */
+    .cv-bullets li::before {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     .cv-pubs li,
