@@ -8,6 +8,8 @@ import re
 import shutil
 from pathlib import Path
 
+import cv
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "src"
 PARTIALS_DIR = SRC_DIR / "partials"
@@ -129,10 +131,12 @@ def page_output_path(src_path: Path) -> Path:
 # Site pages
 # ---------------------------------------------------------------------------
 
-def build_pages(templates, base_path: str, out_dir: Path, written: set, blog_list_html: str):
+def build_pages(templates, base_path: str, out_dir: Path, written: set, slots: dict):
     for src_path in sorted(PAGES_DIR.rglob("*.html")):
         meta, body = parse_front_matter(src_path)
-        content_html = body.replace("[[BLOG_LIST]]", blog_list_html)
+        content_html = body
+        for slot, value in slots.items():
+            content_html = content_html.replace(slot, value)
         page_html = render_page(
             templates,
             title=meta["title"],
@@ -259,7 +263,7 @@ def copy_static(out_dir: Path):
 # Orchestration
 # ---------------------------------------------------------------------------
 
-def build_site(base_path: str = "", out_dir: Path = DEFAULT_OUT_DIR):
+def build_site(base_path: str = "", out_dir: Path = DEFAULT_OUT_DIR, require_cv_pdf: bool = False):
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
@@ -270,9 +274,11 @@ def build_site(base_path: str = "", out_dir: Path = DEFAULT_OUT_DIR):
     posts = load_posts()
     blog_list_html = "\n        \n".join(render_summary(p) for p in posts)
 
-    build_pages(templates, base_path, out_dir, written, blog_list_html)
+    slots = {"[[BLOG_LIST]]": blog_list_html, "[[CV]]": cv.render_html()}
+    build_pages(templates, base_path, out_dir, written, slots)
     build_posts(templates, posts, base_path, out_dir, written)
     copy_static(out_dir)
+    cv.build_pdf(out_dir / "cv" / cv.PDF_NAME, required=require_cv_pdf)
 
 
 def main():

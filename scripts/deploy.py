@@ -151,7 +151,7 @@ def publish():
     is_first_deploy = not remote_has_branch(BRANCH)
 
     print(f"Building with base_path={DEPLOY_BASE_PATH!r}...")
-    build.build_site(base_path=DEPLOY_BASE_PATH, out_dir=DIST_DIR)
+    build.build_site(base_path=DEPLOY_BASE_PATH, out_dir=DIST_DIR, require_cv_pdf=True)
     (DIST_DIR / ".nojekyll").touch()
 
     ensure_worktree()

@@ -10,3 +10,6 @@
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# Compiled CV PDFs, keyed by a hash of their LaTeX source (scripts/cv.py)
+/.cache/

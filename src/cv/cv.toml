@@ -1,0 +1,191 @@
+# CV content -- the single source for both the /cv/ web page and the PDF.
+# scripts/cv.py renders it to HTML (into src/pages/cv.html's [[CV]] slot) and
+# to LaTeX (through src/cv/cv.tex, compiled with Tectonic).
+#
+# Text fields take a tiny inline markup, rendered in both outputs:
+#   *italic*      **highlighted name** (bold; marks me in author lists)
+#   [link text](https://... or /root-relative/path/)
+# Write typographic characters directly: – — … ’ “ ” · &
+
+name = "James R. Valcourt"
+tagline = "Computational drug discovery · New York, New York"
+contact = [
+    "[jrvalcourt@gmail.com](mailto:jrvalcourt@gmail.com)",
+    "[jamesvalcourt.com](https://jamesvalcourt.com/)",
+]
+
+# Section kinds:
+#   lede    -- one paragraph (`text`)
+#   entries -- headed entries: title, dates, optional role, and bullets or prose
+#   pubs    -- groups of citations (`groups`, each with `heading` and `items`)
+#   awards  -- year + text, with an optional italic `note`
+#   terms   -- labeled paragraphs (`term` + `text`)
+
+[[sections]]
+title = "Summary"
+kind = "lede"
+text = "I design new drugs using computers… and, increasingly, encourage linear algebra to do so. To that end, I combine physics-based simulation, machine learning, and AI agents with hands-on work at every stage of small-molecule programs, from inception through IND. My earlier work spans molecular dynamics of GPCRs and antibodies, stem cell fate control, and writing about biology for general audiences."
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Experience"
+kind = "entries"
+
+[[sections.entries]]
+title = "D. E. Shaw Research"
+dates = "2020 – present"
+role = "Drug Discovery Scientist (Senior Member of the Technical Staff) · New York, NY"
+bullets = [
+    "Carry several small-molecule programs at a time, each with one or two other scientists, from target assessment and hit finding through lead optimization, candidate selection, and IND-enabling studies.",
+    "Work across structural rationale, medicinal chemistry strategy, DMPK, and preclinical development rather than within a single function.",
+    "Apply long-timescale molecular dynamics, free energy perturbation, virtual screening and docking, machine learning, and LLM-based agents to targets and binding modes that conventional approaches have not cracked.",
+    "Design and direct *in vitro* and *in vivo* work at CRO partners to test computational predictions and close the design–make–test cycle.",
+    "Served as internal lead for one of several programs run in collaboration with Relay Therapeutics.",
+]
+
+[[sections.entries]]
+title = "D. E. Shaw Research"
+dates = "2012 – 2014"
+role = "Scientific Associate · New York, NY"
+bullets = [
+    "Conducted basic research using long-timescale molecular dynamics simulations of pharmaceutically relevant biological systems.",
+    "Focused on the mechanisms of allosteric modulation in GPCRs and on the structural basis of neutralization breadth in HIV antibodies.",
+]
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Education"
+kind = "entries"
+
+[[sections.entries]]
+title = "Harvard University"
+dates = "2020"
+role = "Ph.D. in Systems, Synthetic, and Quantitative Biology · Cambridge, MA"
+bullets = [
+    "Advisor: Sharad Ramanathan. Dissertation: *Predicting and controlling mesendoderm competence in human embryonic stem cells*.",
+    "Discovered and manipulated novel modes of cell state control with applications in regenerative medicine and developmental biology.",
+]
+
+[[sections.entries]]
+title = "Princeton University"
+dates = "2012"
+role = "A.B. in Molecular Biology, *magna cum laude* · Princeton, NJ"
+bullets = [
+    "Certificate in Quantitative and Computational Biology.",
+]
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Publications"
+kind = "pubs"
+
+[[sections.groups]]
+heading = "Academic"
+items = [
+    "**Valcourt, J. R.**, Huang, R. E., Kundu, S., Venkatasubramanian, D., Kingston, R. E., & Ramanathan, S. (2021). Modulating mesendoderm competence during human germ layer differentiation. *Cell Reports*, 37(6), 109990. [doi:10.1016/j.celrep.2021.109990](https://doi.org/10.1016/j.celrep.2021.109990)",
+    "Bokoch, M. P., Jo, H. I., **Valcourt, J. R.**, Srinivasan, Y., Pan, A. C., Capponi, S., Grabe, M., Dror, R. O., Shaw, D. E., DeGrado, W. F., & Coughlin, S. R. (2018). Entry from the lipid bilayer: a possible pathway for inhibition of a peptide G protein-coupled receptor by a lipophilic small molecule. *Biochemistry*, 57(39), 5748–5758.",
+    "Dror, R. O., Green, H. F., Valant, C., Borhani, D. W., **Valcourt, J. R.**, Pan, A. C., … Shaw, D. E. (2013). Structural basis for modulation of a G-protein-coupled receptor by allosteric drugs. *Nature*, 503(7475), 295–299.",
+    "**Valcourt, J. R.**, Lemons, J. M. S., Haley, E. M., Kojima, M., Demuren, O. O., & Coller, H. A. (2012). Staying alive: metabolic adaptations to quiescence. *Cell Cycle*, 11(9), 1680–1696.",
+]
+
+[[sections.groups]]
+heading = "Patents"
+items = [
+    "Giordanetto, F., & **Valcourt, J. R.** (2026). WRN inhibitors. International Patent Application Publication No. [WO 2026/226911 A1](https://patents.google.com/patent/WO2026226911A1/en). D. E. Shaw Research LLC.",
+]
+
+[[sections.groups]]
+heading = "Trade"
+items = [
+    "**Valcourt, J. R.** (2017). *[Systematic: How Systems Biology is Transforming Modern Medicine](/2017/02/07/systematic-how-systems-biology-is-transforming-modern-medicine/)*. New York: Bloomsbury.",
+]
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Awards and Distinctions"
+kind = "awards"
+items = [
+    { year = "2020", text = "Harvard Horizons Scholar, Harvard University ([talk](https://www.youtube.com/watch?v=BGLvnANdpyE))" },
+    { year = "2019", text = "Peralta Award, Department of Molecular and Cellular Biology, Harvard University" },
+    { year = "2019", text = "Quantitative Biology Fellowship, NSF-Simons Center for the Mathematical & Statistical Analysis of Biology at Harvard University" },
+    { year = "2014", text = "National Defense Science and Engineering Graduate Fellowship", note = "declined" },
+    { year = "2014", text = "National Science Foundation Graduate Research Fellowship" },
+    { year = "2012", text = "Fannie and John Hertz Foundation Graduate Fellowship" },
+    { year = "2012", text = "Moses Taylor Pyne Honor Prize, the highest general distinction conferred on an undergraduate by Princeton University" },
+    { year = "2012", text = "Phi Beta Kappa" },
+    { year = "2012", text = "Society of Sigma Xi" },
+    { year = "2011", text = "Alberto Santos-Dumont Prize for Innovation, Princeton University", note = "accepted on behalf of The Princeton Tiger Magazine" },
+    { year = "2009", text = "Shapiro Prize for Academic Excellence, Princeton University" },
+]
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Technical Skills"
+kind = "terms"
+items = [
+    { term = "Dry lab", text = "Molecular dynamics; free energy perturbation; virtual screening and docking; machine learning; LLM-based agents; numerical modeling; analysis of RNA/ATAC/ChIP-seq and genomic data, both bulk and single-cell; image analysis; statistical methods." },
+    { term = "Wet lab", text = "RNA/ATAC/ChIP-seq, quantitative live cell microscopy, mammalian cell culture, immunofluorescence, fluorescence-activated cell sorting, microfluidics." },
+    { term = "Languages & platforms", text = "Python, Bash, Matlab, R, Linux, Slurm, LaTeX, some PyTorch, some Julia, Adobe Illustrator." },
+]
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Teaching"
+kind = "entries"
+
+[[sections.entries]]
+title = "Teaching Fellow, LS50 Integrated Science"
+dates = "2016"
+role = "Harvard University"
+prose = "One of the inaugural teaching fellows for a new, intensive double course for first-year undergraduates. Taught weekly sections, gave input on overall course structure, co-developed weekly problem sets, and co-wrote exams."
+
+[[sections.entries]]
+title = "Volunteer Tutor, Star Learning Center"
+dates = "2013 – 2014"
+role = "New York, NY"
+prose = "Taught high school chemistry to underprivileged students."
+
+[[sections.entries]]
+title = "Peer Tutor, Wilson College"
+dates = "2009 – 2012"
+role = "Princeton University"
+prose = "Tutored other students in entry-level science courses."
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Additional Research"
+kind = "entries"
+
+[[sections.entries]]
+title = "Interactions between microRNA and RNA-binding proteins"
+dates = "2010 – 2012"
+prose = "With Professor Hilary Coller at Princeton University, investigating novel post-transcriptional regulatory networks."
+
+[[sections.entries]]
+title = "Quantifying *D. melanogaster* embryo morphogenesis"
+dates = "2008 – 2010"
+prose = "With Professor Eric Wieschaus at Princeton University, studying the genetic and morphological processes of cephalic furrow formation and developing software to analyze morphogenesis in three dimensions."
+
+[[sections.entries]]
+title = "Hotspots of structural variation in the human genome"
+dates = "2009"
+prose = "With Dr. Jan Korbel at the European Molecular Biology Laboratory, investigating the origins of differing structural variation rates in the genome."
+
+# ---------------------------------------------------------------------------
+
+[[sections]]
+title = "Other Activities"
+kind = "terms"
+items = [
+    { term = "D. E. Shaw Research", text = "Diversity, Equity and Inclusion Working Group member; co-designed and co-led multi-day technical workshops for undergraduates; new-hire mentor." },
+    { term = "Harvard University", text = "Co-founder and co-organizer of the Quantitative Biology Series; Hertz Foundation in-school representative, organizing events and retreats for in-school fellows; public outreach including a non-fiction book about systems biology for general audiences." },
+    { term = "Princeton University", text = "Chair of the second-oldest college humor magazine in the country; outdoor orientation program leader trainer and member of its governing body; tour guide; Speakers Chair of the Student Bioethics Forum." },
+    { term = "Outdoors", text = "Eagle Scout and Order of the Arrow; avid backpacker." },
+]
