@@ -17,14 +17,18 @@
 \usepackage{microtype}
 \usepackage{hyperref}
 
-% --- Colors: the site's forest green, plus tints of it
+% --- Colors
 \definecolor{ink}{HTML}{2C2E30}        % body text
 \definecolor{inksoft}{HTML}{5A5D61}    % secondary text
 \definecolor{muted}{HTML}{7A7E84}      % dates, footer
-\definecolor{accent}{HTML}{2B5C43}     % headings, links, bullets
-\definecolor{accentdark}{HTML}{1F4430} % name
-\definecolor{accentrule}{HTML}{B9CCC1} % section rules
-\definecolor{band}{HTML}{E9F0EC}       % masthead background
+\definecolor{accent}{HTML}{1F4E79}     % headings, links, bullets
+\definecolor{accentrule}{HTML}{BFCCDC} % section rules
+% Masthead: a navy band across the top of page 1
+\definecolor{band}{HTML}{16385A}       % background
+\definecolor{bandrule}{HTML}{16385A}   % stripe along its bottom edge
+\definecolor{mastname}{HTML}{FFFFFF}   % name
+\definecolor{masttag}{HTML}{C7D6E8}    % tagline
+\definecolor{mastmeta}{HTML}{E1E8F1}   % contact links
 \hypersetup{pdftitle={%%PDF-TITLE%%}, pdfauthor={%%PDF-AUTHOR%%},
             colorlinks, urlcolor=accent, linkcolor=accent}
 
@@ -43,7 +47,7 @@
 % --- Type scale. One style per level of the hierarchy:
 %   name > section heading > item title (job, school, "Academic", "Dry lab")
 %   > body text > meta (role, dates, years, footer)
-\newcommand{\namestyle}{\headfont\bfseries\fontsize{26}{30}\selectfont\color{accentdark}}
+\newcommand{\namestyle}{\headfont\bfseries\fontsize{26}{30}\selectfont\color{mastname}}
 \newcommand{\sectionstyle}{\headfont\bfseries\fontsize{12.5}{15}\selectfont\color{accent}}
 \newcommand{\titlestyle}{\headfont\bfseries\fontsize{10.5}{13}\selectfont\color{ink}}
 \newcommand{\metastyle}{\headfont\fontsize{9}{11.5}\selectfont}
@@ -59,25 +63,25 @@
 \renewcommand{\headrulewidth}{0pt}
 \cfoot{\metastyle\color{muted}James R. Valcourt\quad{\color{accentrule}|}\quad\thepage\ of \pageref*{LastPage}}
 
-% --- Masthead: a pale green band across the top of page 1
+% --- Masthead: a colored band across the top of page 1
 \newcommand{\cvsep}{\quad{\color{accentrule}|}\quad}
 \newcommand{\cvmasthead}[3]{%
     \AddToShipoutPictureBG*{%
         \begin{tikzpicture}[remember picture, overlay]
             \fill[band] (current page.north west) rectangle ([yshift=-20pt]current page.east |- mastheadend);
-            \fill[accent] ([yshift=-20pt]current page.west |- mastheadend) rectangle ([yshift=-22pt]current page.east |- mastheadend);
+            \fill[bandrule] ([yshift=-20pt]current page.west |- mastheadend) rectangle ([yshift=-22pt]current page.east |- mastheadend);
         \end{tikzpicture}}%
     \vspace*{4pt}
     {\namestyle #1\par}
     \vspace{6pt}
-    {\headfont\fontsize{11}{14}\selectfont\color{accent}#2\par}
+    {\headfont\fontsize{11}{14}\selectfont\color{masttag}#2\par}
     \vspace{5pt}
-    {\metastyle\color{inksoft}#3\par}%
+    {\metastyle\color{mastmeta}\hypersetup{urlcolor=mastmeta}#3\par}%
     \tikz[remember picture, overlay]\coordinate (mastheadend);%
     \par\vspace{26pt}%
 }
 
-% --- Section heading: green, with a pale green rule
+% --- Section heading: accent color, with a pale rule
 \newcommand{\cvsection}[1]{%
     \par\addvspace{15pt}\Needspace{5\baselineskip}%
     {\sectionstyle #1\par}\nopagebreak
