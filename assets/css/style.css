@@ -366,6 +366,7 @@ table th {
     font-weight: 400;
     margin-bottom: 2rem;
     display: block;
+    text-wrap: balance; /* even line lengths, no lone last word */
 }
 
 /* Systematic Book Page */
@@ -522,9 +523,29 @@ table th {
 
 /* Masthead */
 .cv-masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
     padding-bottom: 2rem;
     margin-bottom: 1rem;
     border-bottom: 2px solid var(--text-primary);
+}
+
+/* Compact button at the masthead's top right (below the contacts on phones) */
+.cv-pdf-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+}
+
+.cv-pdf-link svg {
+    width: 1.05em;
+    height: 1.05em;
 }
 
 .cv-masthead h1 {
@@ -773,6 +794,15 @@ table th {
         font-size: 2.1rem;
     }
 
+    .cv-masthead {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .cv-pdf-link {
+        margin-top: 1.1rem;
+    }
+
     .cv-entry-head {
         flex-direction: column;
         gap: 0.15rem;
@@ -994,6 +1024,7 @@ table th {
     .site-header,
     .site-footer,
     .cv-actions,
+    .cv-pdf-link,
     .nav-toggle {
         display: none !important;
     }
