@@ -366,7 +366,12 @@ table th {
     font-weight: 400;
     margin-bottom: 2rem;
     display: block;
-    text-wrap: balance; /* even line lengths, no lone last word */
+    text-wrap: balance; /* among the allowed breaks, pick the most even */
+}
+
+/* Each phrase stays whole, so lines only break before a "//" */
+.welcome-content .subheading > span {
+    white-space: nowrap;
 }
 
 /* Systematic Book Page */
