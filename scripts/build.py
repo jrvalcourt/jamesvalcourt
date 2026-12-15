@@ -8,6 +8,7 @@ import re
 import shutil
 from pathlib import Path
 
+import cloudsync
 import cv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -264,9 +265,13 @@ def copy_static(out_dir: Path):
 # ---------------------------------------------------------------------------
 
 def build_site(base_path: str = "", out_dir: Path = DEFAULT_OUT_DIR, require_cv_pdf: bool = False):
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True)
+    # Empty out_dir rather than deleting it, so it keeps its no-cloud-sync mark.
+    cloudsync.exclude(out_dir)
+    for child in out_dir.iterdir():
+        if child.is_dir() and not child.is_symlink():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
 
     templates = load_partials()
     written: set = set()

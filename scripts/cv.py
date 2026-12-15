@@ -12,6 +12,8 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+import cloudsync
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CV_DIR = REPO_ROOT / "src" / "cv"
 CV_DATA = CV_DIR / "cv.toml"
@@ -255,6 +257,7 @@ def build_pdf(dest: Path, required: bool = False) -> bool:
     key = hashlib.sha256(tex.encode()).hexdigest()[:16]
     cached = CACHE_DIR / f"{key}.pdf"
 
+    cloudsync.exclude(CACHE_DIR.parent)
     if not cached.exists():
         tectonic = shutil.which("tectonic")
         if not tectonic:

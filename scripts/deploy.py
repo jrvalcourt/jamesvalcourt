@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 import build
+import cloudsync
 
 REPO_ROOT = build.REPO_ROOT
 DIST_DIR = build.DEFAULT_OUT_DIR
@@ -153,7 +154,12 @@ def publish():
     print(f"Building with base_path={DEPLOY_BASE_PATH!r}...")
     build.build_site(base_path=DEPLOY_BASE_PATH, out_dir=DIST_DIR, require_cv_pdf=True)
     (DIST_DIR / ".nojekyll").touch()
+    conflicts = cloudsync.conflicted_copies(DIST_DIR)
+    if conflicts:
+        sys.exit("Refusing to deploy: sync-conflict files in dist/:\n  "
+                 + "\n  ".join(str(p.relative_to(DIST_DIR)) for p in conflicts))
 
+    cloudsync.exclude(WORKTREE_DIR.parent)
     ensure_worktree()
     pushed_sha = commit_dist_snapshot()
     if pushed_sha is None:

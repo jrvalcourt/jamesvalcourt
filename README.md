@@ -51,6 +51,11 @@ Committing to `main` doesn't deploy; only `deploy.py` does. Each deploy is a
 full snapshot of `dist/`, so it safely resets the `.deploy/` worktree to
 `origin/gh-pages` first.
 
+The repo lives in Dropbox. The scripts mark `dist/`, `.cache/` and `.deploy/`
+as not synced (`scripts/cloudsync.py`), since Dropbox syncing them mid-build
+leaves "conflicted copy" files behind; `deploy.py` also refuses to publish if
+any turn up in `dist/`. Those folders exist only on the machine that built them.
+
 If the live site looks stale, check
 `gh api repos/jrvalcourt/jamesvalcourt/pages/builds/latest`, or force a
 rebuild with `gh api -X POST repos/jrvalcourt/jamesvalcourt/pages/builds`.
