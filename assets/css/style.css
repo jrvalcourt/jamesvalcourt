@@ -369,9 +369,17 @@ table th {
     text-wrap: balance; /* among the allowed breaks, pick the most even */
 }
 
-/* Each phrase stays whole, so lines only break before a "//" */
-.welcome-content .subheading > span {
+/* Each phrase stays whole, so lines only break at a "//" separator */
+.tagline .tag-part {
     white-space: nowrap;
+}
+
+/* A separator where the line wraps: hidden, but still forces the break
+   (set by the script on the home page) */
+.tagline .tag-sep.tag-break {
+    display: block;
+    height: 0;
+    overflow: hidden;
 }
 
 /* Systematic Book Page */

@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="/assets/css/style.css?v=1aed376549">
+    <link rel="stylesheet" href="/assets/css/style.css?v=9dfd784c3b">
 </head>
 <body>
     <!-- Floating Header Navigation -->
@@ -55,7 +55,28 @@
         <div class="welcome-image"><img src="/assets/uploads/2018/02/25586842_10211090112708817_7275252984624984121_o.jpg" alt="James Valcourt"></div>
         <div class="welcome-content">
             <h1>James Valcourt</h1>
-            <span class="subheading"><span>Drug Discovery</span> <span>// Comp Chem and Bio</span> <span>// Bad Puns</span></span>
+            <span class="subheading tagline"><span class="tag-part">Drug Discovery</span><span class="tag-sep" aria-hidden="true"> // </span><span class="tag-part">Comp Chem and Bio</span><span class="tag-sep" aria-hidden="true"> // </span><span class="tag-part">Bad Puns</span></span>
+            <script>
+                // Show a "//" only between phrases on the same line: where the
+                // tagline wraps, that separator becomes an invisible line break.
+                (() => {
+                    const tag = document.currentScript.previousElementSibling;
+                    let lastWidth = -1;
+                    const layout = () => {
+                        const width = tag.getBoundingClientRect().width;
+                        if (width === lastWidth) return;
+                        lastWidth = width;
+                        const seps = tag.querySelectorAll('.tag-sep');
+                        seps.forEach(s => s.classList.remove('tag-break'));
+                        const breaks = [...seps].filter(s =>
+                            s.previousElementSibling.getBoundingClientRect().top !==
+                            s.nextElementSibling.getBoundingClientRect().top);
+                        breaks.forEach(s => s.classList.add('tag-break'));
+                    };
+                    new ResizeObserver(layout).observe(tag);
+                    document.fonts.ready.then(() => { lastWidth = -1; layout(); });
+                })();
+            </script>
             <div class="welcome-text">
                 <p><a href="/assets/uploads/2018/02/25586842_10211090112708817_7275252984624984121_o.jpg"></a>I&#8217;m a Drug Discovery Scientist and member of the technical staff at D. E. Shaw Research in NYC, where I use custom supercomputers and AI to develop new medicines to treat human disease.</p>
 <p>During my Ph.D. in the Systems Biology program at Harvard, I studied the regulatory logic underlying early germ layer cell fate choices in <a href="https://hscrb.harvard.edu/labs/ramanathan-lab/">Sharad Ramanathan&#8217;s lab</a>. In that work, we predicted and controlled the decisions of human stem cells (<a href="https://doi.org/10.1016/j.celrep.2021.109990">paper</a> | <a href="https://www.youtube.com/watch?v=BGLvnANdpyE">talk</a>).</p>
